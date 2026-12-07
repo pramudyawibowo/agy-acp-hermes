@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acp-agy-hermes"
+version = "0.1.0"
+description = "Connect Google Antigravity official ACP server (agy acp) to Hermes Agent via Subagent Plugin & MCP Bridge"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+acp-agy-hermes = "acp_agy_hermes.cli:main"
+
+[project.entry-points."hermes_agent.plugins"]
+antigravity-acp-subagent = "acp_agy_hermes.hermes_plugin_entry:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

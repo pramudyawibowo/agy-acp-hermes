@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+.env
+data/
+workspace/
+hermes-plugin/antigravity-acp-subagent/_vendor/

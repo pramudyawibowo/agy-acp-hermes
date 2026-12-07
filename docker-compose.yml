@@ -1,0 +1,48 @@
+services:
+  hermes:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        HERMES_BASE_IMAGE: ${HERMES_BASE_IMAGE:-nousresearch/hermes-agent:latest}
+    image: ${AGY_ACP_HERMES_IMAGE:-ghcr.io/pramudyawibowo/agy-acp-hermes:latest}
+    container_name: hermes-acp-agy
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ${HERMES_DATA_DIR:-./data/hermes}:/opt/data
+      - ${WORKSPACE_DIR:-./workspace}:/workspace
+    environment:
+      - HERMES_UID=${HERMES_UID:-1000}
+      - HERMES_GID=${HERMES_GID:-1000}
+      - AGY_ACP_COMMAND=/usr/local/bin/agy
+      - AGY_ACP_DEFAULT_CWD=/workspace
+      - AGY_ACP_ALLOWED_ROOTS=/workspace
+      - AGY_ACP_MODE=${AGY_ACP_MODE:-default}
+      - AGY_ACP_MODEL=${AGY_ACP_MODEL:-}
+      - AGY_ACP_THOUGHT_LEVEL=${AGY_ACP_THOUGHT_LEVEL:-}
+      - AGY_ACP_PERMISSION_POLICY=${AGY_ACP_PERMISSION_POLICY:-allow_workspace_edits}
+      - AGY_ACP_SANDBOX=${AGY_ACP_SANDBOX:-false}
+      - AGY_ACP_TIMEOUT_SECONDS=${AGY_ACP_TIMEOUT_SECONDS:-600}
+      # Optional: Gemini Developer API key or Vertex/Enterprise ADC
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT:-}
+      - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION:-}
+      - AGY_ADC_AUTH=${AGY_ADC_AUTH:-}
+    command: ["gateway", "run"]
+
+  dashboard:
+    image: ${AGY_ACP_HERMES_IMAGE:-ghcr.io/pramudyawibowo/agy-acp-hermes:latest}
+    container_name: hermes-acp-agy-dashboard
+    profiles: ["dashboard"]
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      - hermes
+    volumes:
+      - ${HERMES_DATA_DIR:-./data/hermes}:/opt/data
+      - ${WORKSPACE_DIR:-./workspace}:/workspace
+    environment:
+      - HERMES_UID=${HERMES_UID:-1000}
+      - HERMES_GID=${HERMES_GID:-1000}
+    command: ["dashboard", "--host", "127.0.0.1", "--no-open"]

@@ -1,0 +1,33 @@
+# Example Hermes config.yaml snippets for connecting Antigravity via official ACP.
+#
+# Option A (Recommended): Native Hermes Plugin (`antigravity-acp-subagent`)
+# Provides `antigravity_delegate`, `antigravity_status`, `antigravity_sessions`,
+# `/agy` slash command, `hermes antigravity` CLI, and session cleanup hooks.
+plugins:
+  enabled:
+    - antigravity-acp-subagent
+  entries:
+    antigravity-acp-subagent:
+      settings:
+        agy_command: "/usr/local/bin/agy"
+        default_mode: "default"
+        permission_policy: "allow_workspace_edits"
+        sandbox: false
+        timeout_seconds: 600
+        allowed_roots:
+          - "/workspace"
+
+# Option B (Alternative / MCP clients): Standard MCP Server over stdio
+# Use this if you want Hermes to connect through `mcp_servers` instead of (or alongside)
+# the native plugin.
+#
+# mcp_servers:
+#   antigravity_acp:
+#     command: "acp-agy-hermes"
+#     args: ["mcp"]
+#     timeout: 600
+#     env:
+#       AGY_ACP_DEFAULT_CWD: "/workspace"
+#       AGY_ACP_ALLOWED_ROOTS: "/workspace"
+#       AGY_ACP_PERMISSION_POLICY: "allow_workspace_edits"
+#       GEMINI_API_KEY: "${GEMINI_API_KEY}"

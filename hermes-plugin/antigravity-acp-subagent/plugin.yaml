@@ -1,0 +1,74 @@
+name: antigravity-acp-subagent
+manifest_version: 2
+api_version: 1
+version: 0.1.0
+description: >-
+  Connect Google Antigravity official ACP server (`agy acp`) as a ToS-compliant
+  subagent tool inside Hermes Agent via ACP v1 JSON-RPC over stdio.
+license: MIT
+tags:
+  - antigravity
+  - acp
+  - google
+  - subagent
+provides_tools:
+  - antigravity_delegate
+  - antigravity_status
+  - antigravity_sessions
+provides_hooks:
+  - on_session_finalize
+  - on_session_reset
+config_schema:
+  agy_command:
+    type: str
+    default: ""
+    label: "Antigravity CLI Path"
+    description: "Optional path to official `agy` binary (empty = auto-discover `agy` on PATH)."
+  default_mode:
+    type: str
+    choices: [default, accept-edits, auto, plan]
+    default: default
+    label: "Default ACP Mode"
+    description: "Antigravity ACP execution mode (`plan` for read-only analysis, `accept-edits` or `auto` for coding)."
+  default_model:
+    type: str
+    default: ""
+    label: "Default Model"
+    description: "Optional Antigravity model ID (empty = account session default)."
+  default_thought_level:
+    type: str
+    choices: ["", low, medium, high, xhigh]
+    default: ""
+    label: "Default Thinking Level"
+    description: "Optional Antigravity reasoning level."
+  permission_policy:
+    type: str
+    choices: [reject, allow_read_only, allow_workspace_edits, allow_all]
+    default: allow_workspace_edits
+    label: "ACP Permission Policy"
+    description: "How `session/request_permission` callbacks from `agy acp` are handled."
+  sandbox:
+    type: bool
+    default: false
+    label: "Enable AGY Terminal Sandbox"
+    description: "Pass `--sandbox` when launching `agy acp`."
+  timeout_seconds:
+    type: int
+    default: 600
+    label: "Turn Timeout (seconds)"
+    description: "Maximum seconds to wait for a single `session/prompt` turn."
+  max_warm_sessions:
+    type: int
+    default: 4
+    label: "Max Warm Sessions"
+    description: "Maximum concurrent warm `agy acp` worker processes kept in memory."
+  session_idle_ttl_seconds:
+    type: int
+    default: 900
+    label: "Idle Session TTL (seconds)"
+    description: "Idle timeout before warm `agy acp` worker processes are closed."
+  allowed_roots:
+    type: list
+    default: []
+    label: "Allowed Workspace Roots"
+    description: "Optional list of directory paths confining `cwd` and ACP filesystem callbacks."
